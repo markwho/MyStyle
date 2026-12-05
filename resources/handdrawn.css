@@ -1,0 +1,212 @@
+/* ==========================================================
+   MyStyle 手绘贴纸视觉层（handdrawn.css）
+   叠加在 concept.css 之上，保留第 06 课标志性的手绘质感：
+   - 标题采用 --c-font-display，并带自动跟随色板的波浪下划线
+   - 2.5px 粗墨描边 + 不规则圆角 + 偏移实心阴影的贴纸卡片与按钮
+   - 两侧留白静态 SVG 涂鸦层 #doodles
+   - 通用分步交互推演器样式（.rc / .cx / .sim-*）
+   ========================================================== */
+:root {
+  --h-wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --h-wobble-sm: 18px 220px 14px 240px / 240px 14px 220px 18px;
+}
+
+body {
+  --h-ink: var(--c-h-ink, #2b2440);
+  --h-shadow: 3px 3px 0 var(--c-shadow-ink, rgba(19, 11, 67, 0.9));
+  --h-shadow-sm: 2px 2px 0 var(--c-shadow-ink, rgba(19, 11, 67, 0.9));
+}
+
+/* ---------- 两侧留白背景涂鸦 ---------- */
+#doodles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.page, .topbar, .c-band { position: relative; z-index: 1; }
+
+/* ---------- 标题字体与色板联动波浪下划线 ---------- */
+h1, h2, h3, h4, .c-tile, .quiz-title, .callout-title, .sim-title {
+  font-family: var(--c-font-display);
+  letter-spacing: 0.02em;
+}
+
+h2 { position: relative; padding-bottom: 0.55rem; }
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8px;
+  background-color: var(--c-primary);
+  opacity: 0.55;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'><path d='M0 5 q6 -6 12 0 t12 0 t12 0 t12 0' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>");
+  -webkit-mask-repeat: repeat-x;
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'><path d='M0 5 q6 -6 12 0 t12 0 t12 0 t12 0' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>");
+  mask-repeat: repeat-x;
+}
+.toc h2 { padding-bottom: 0; }
+.toc h2::after { display: none; }
+
+/* ---------- 概念磁贴 ---------- */
+.c-tile {
+  border-color: var(--h-ink);
+  border-radius: var(--h-wobble-sm);
+  box-shadow: var(--h-shadow);
+}
+
+/* ---------- 贴纸质感的卡片与按钮 ---------- */
+.callout, .task, .spaced, .toc, details.recall, details.checkpoint, .rc, .cx {
+  border: 2.5px solid var(--h-ink);
+  border-radius: var(--h-wobble);
+  box-shadow: var(--h-shadow);
+}
+details.recall, details.checkpoint, .toc {
+  border-radius: var(--h-wobble-sm);
+  box-shadow: var(--h-shadow-sm);
+}
+
+.quiz-option, .quiz-retry, .sim-btn {
+  border: 2.5px solid var(--h-ink);
+  border-radius: var(--h-wobble-sm);
+  box-shadow: var(--h-shadow-sm);
+  font-family: inherit;
+  transition: transform 0.06s, box-shadow 0.06s;
+}
+.quiz-option:hover:not(:disabled),
+.quiz-retry:hover,
+.sim-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--c-shadow-ink, rgba(19, 11, 67, 0.9));
+}
+.quiz-option:active:not(:disabled),
+.quiz-retry:active,
+.sim-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--c-shadow-ink, rgba(19, 11, 67, 0.9));
+}
+
+/* ---------- 通用分步交互推演器（.rc / .cx） ---------- */
+.rc, .cx {
+  background: var(--c-card);
+  padding: 1.2rem 1.3rem 1.3rem;
+  margin: 1.6rem 0;
+}
+.sim-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.8rem;
+}
+.sim-title { font-weight: 700; font-size: 1.1rem; color: var(--c-ink); }
+.sim-step { font-size: 0.86rem; color: var(--c-muted); }
+.sim-switch { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: 0.7rem 0 1rem; }
+.sim-btn {
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 0.35rem 0.9rem;
+  background: var(--c-card);
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.sim-btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.sim-btn.is-primary { background: var(--c-primary); border-color: var(--h-ink); color: #fff; }
+.sim-btn.is-primary:hover:not(:disabled) { background: var(--c-primary-hover); color: #fff; }
+.sim-btn.is-active { background: var(--c-primary-soft); color: var(--c-primary); }
+
+.sim-nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; margin: 0.9rem 0; }
+.sim-nodes.is-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sim-nodes.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.55rem; }
+
+.sim-node {
+  min-width: 0;
+  border: 2px solid var(--h-ink);
+  border-radius: var(--h-wobble-sm);
+  background: var(--c-card);
+  padding: 0.75rem 0.85rem;
+  box-shadow: var(--h-shadow-sm);
+}
+.sim-nodes.is-five .sim-node { padding: 0.6rem 0.65rem; }
+.sim-node.is-leader { background: var(--c-primary-soft); }
+.sim-node.is-ok { background: var(--c-ok-soft); }
+.sim-node.is-bad { background: var(--c-bad-soft); }
+.sim-node.is-muted { background: var(--c-code-bg); opacity: 0.78; }
+.sim-node h4 { margin: 0 0 0.25rem; font-size: 1rem; overflow-wrap: anywhere; }
+.sim-node-sub { margin: 0 0 0.45rem; color: var(--c-muted); font-size: 0.84rem; }
+.sim-node ul { list-style: none; margin: 0.35rem 0 0; padding: 0; font-size: 0.84rem; line-height: 1.65; }
+.sim-node li { overflow-wrap: anywhere; }
+
+.sim-tag {
+  display: inline-block;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  border: 1.5px solid var(--h-ink);
+  background: var(--c-card);
+  color: var(--c-ink);
+}
+.sim-tag.is-old { background: var(--c-warn-soft); color: var(--c-warn); }
+.sim-tag.is-joint { background: var(--c-primary-soft); color: var(--c-primary); }
+.sim-tag.is-new { background: var(--c-ok-soft); color: var(--c-ok); }
+.sim-tag.is-out { background: var(--c-bad-soft); color: var(--c-bad); }
+
+.sim-quorum {
+  margin: 0.45rem 0 0.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 2px dashed var(--c-line);
+  border-radius: 10px;
+  background: var(--c-code-bg);
+  font-size: 0.86rem;
+  color: var(--c-ink);
+}
+.sim-note {
+  margin: 0.9rem 0 0.5rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  background: var(--c-code-bg);
+  font-size: 0.92rem;
+}
+.sim-key {
+  margin: 0 0 0.9rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  background: var(--c-primary-soft);
+  color: var(--c-ink);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.sim-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.sim-dots { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-left: auto; }
+.sim-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--h-ink);
+  background: var(--c-card);
+  color: var(--c-ink);
+  font-size: 0.78rem;
+  cursor: pointer;
+  padding: 0;
+}
+.sim-dot.is-on { background: var(--c-primary); color: #fff; }
+
+@media (max-width: 860px) {
+  .sim-nodes.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .sim-nodes, .sim-nodes.is-two, .sim-nodes.is-five { grid-template-columns: 1fr; }
+  .sim-dots { margin-left: 0; width: 100%; }
+}
+@media print {
+  #doodles, .sim-switch, .sim-btns { display: none !important; }
+  .sim-node { break-inside: avoid; }
+}

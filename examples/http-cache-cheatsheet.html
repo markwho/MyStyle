@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTTP 缓存机制 · 一页速查卡</title>
+<style>
+/* === MyStyle 单文件自包含打包：ocean-tech 预设（palette=ocean, font=sans, bg=servers） === */
+:root {
+  --c-bg: #f8fafc;
+  --c-card: #ffffff;
+  --c-ink: #0f2940;
+  --c-text: #243240;
+  --c-muted: #5d6f80;
+  --c-line: #dce5ee;
+  --c-band: #eaf2f9;
+  --c-primary: #1b5e8a;
+  --c-primary-hover: #144a6e;
+  --c-primary-soft: #e4f1fa;
+  --c-primary-border: #bddaf0;
+  --c-code-bg: #f2f6fa;
+  --c-chip-bg: #e3f0fa;
+  --c-chip-ink: #164f75;
+  --c-ok: #1b7854;
+  --c-ok-soft: #e6f6ef;
+  --c-ok-border: #c2e7d7;
+  --c-bad: #b52b27;
+  --c-bad-soft: #fdeceb;
+  --c-bad-border: #f5cecc;
+  --c-warn: #b97d18;
+  --c-warn-soft: #fef9ed;
+  --c-radius: 12px;
+  --c-shadow-ink: rgba(15, 41, 64, 0.88);
+  --c-h-ink: #16324a;
+  --c-bg-stroke: #b1c2d1;
+  --c-bg-stroke-soft: #cddae6;
+  --c-bg-fill: #e7eff6;
+  --c-font-body: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --c-font-display: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --h-wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --h-wobble-sm: 18px 220px 14px 240px / 240px 14px 220px 18px;
+  --h-ink: var(--c-h-ink);
+  --h-shadow: 3px 3px 0 var(--c-shadow-ink);
+  --h-shadow-sm: 2px 2px 0 var(--c-shadow-ink);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--c-font-body);
+  font-size: 16px;
+  line-height: 1.78;
+  letter-spacing: 0.01em;
+  text-rendering: optimizeLegibility;
+}
+
+#doodles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.page, .topbar { position: relative; z-index: 1; }
+.page { max-width: 1080px; margin: 0 auto; padding: 2.2rem 1.5rem 4rem; }
+
+a { color: var(--c-primary); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; border-radius: 2px; }
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 1.5rem;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: saturate(180%) blur(10px);
+  -webkit-backdrop-filter: saturate(180%) blur(10px);
+  border-bottom: 1px solid var(--c-line);
+  font-size: 0.86rem;
+}
+.topbar-brand { font-weight: 700; color: var(--c-ink); text-decoration: none; white-space: nowrap; }
+.topbar-brand:hover { color: var(--c-primary); }
+.topbar-links { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; }
+.topbar-links a { color: var(--c-muted); text-decoration: none; white-space: nowrap; }
+.topbar-links a:hover { color: var(--c-primary); text-decoration: underline; }
+.topbar-pos { color: var(--c-muted); white-space: nowrap; }
+
+.c-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem; margin-bottom: 2rem; }
+.c-tile {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--c-card);
+  border: 4px solid var(--h-ink);
+  border-radius: var(--h-wobble-sm);
+  box-shadow: var(--h-shadow);
+  font-family: var(--c-font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--c-ink);
+}
+.c-hero-text h1 { font-family: var(--c-font-display); font-size: 2.2rem; line-height: 1.25; margin: 0 0 0.4rem; color: var(--c-ink); }
+.c-belong { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; color: var(--c-muted); margin-bottom: 0.5rem; }
+.c-track-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.65rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-card);
+  color: var(--c-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.c-stats { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; font-size: 0.9rem; color: var(--c-muted); }
+
+.toc {
+  background: var(--c-card);
+  border: 2.5px solid var(--h-ink);
+  border-radius: var(--h-wobble-sm);
+  box-shadow: var(--h-shadow-sm);
+  padding: 1rem 1.25rem;
+  margin: 0 0 1.6rem;
+  font-size: 0.92rem;
+}
+.toc h2 { margin: 0 0 0.65rem; padding: 0; font-size: 1rem; color: var(--c-ink); }
+.toc h2::after { display: none; }
+.toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2rem; }
+.toc li { break-inside: avoid; margin: 0.25rem 0; }
+.toc a { color: var(--c-ink); text-decoration: none; }
+.toc a:hover { color: var(--c-primary); text-decoration: underline; }
+
+.c-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: var(--c-radius);
+  padding: 2rem 2.2rem;
+  box-shadow: 0 1px 2px rgba(15, 41, 64, 0.04);
+  margin-bottom: 1.6rem;
+}
+.c-card > h2:first-child { margin-top: 0; }
+h1, h2, h3, h4, .callout-title { font-family: var(--c-font-display); color: var(--c-ink); letter-spacing: 0.015em; }
+h2 { position: relative; font-size: 1.5rem; margin: 2.3rem 0 0.9rem; padding-bottom: 0.55rem; }
+h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 8px;
+  background-color: var(--c-primary);
+  opacity: 0.55;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'><path d='M0 5 q6 -6 12 0 t12 0 t12 0 t12 0' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>");
+  -webkit-mask-repeat: repeat-x;
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='8' viewBox='0 0 48 8'><path d='M0 5 q6 -6 12 0 t12 0 t12 0 t12 0' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/></svg>");
+  mask-repeat: repeat-x;
+}
+h3 { font-size: 1.14rem; margin: 1.7rem 0 0.55rem; }
+p { margin: 0 0 1rem; }
+.c-lead { font-size: 1.02rem; }
+
+.c-steps { counter-reset: c-step; list-style: none; margin: 1.2rem 0; padding: 0; }
+.c-steps > li { counter-increment: c-step; position: relative; padding-left: 2.4rem; margin: 0.7rem 0; }
+.c-steps > li::before {
+  content: counter(c-step);
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--c-primary-soft);
+  color: var(--c-primary);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+code {
+  font-family: "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  font-size: 0.88em;
+  background: var(--c-chip-bg);
+  color: var(--c-chip-ink);
+  padding: 0.1em 0.42em;
+  border-radius: 5px;
+}
+pre {
+  background: var(--c-code-bg);
+  border: 1px solid var(--c-line);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+pre code { background: none; color: inherit; padding: 0; }
+.kw { color: var(--c-primary); font-weight: 600; }
+.hl { color: var(--c-chip-ink); font-weight: 600; }
+
+.callout {
+  border: 2.5px solid var(--h-ink);
+  border-radius: var(--h-wobble);
+  box-shadow: var(--h-shadow);
+  padding: 1rem 1.2rem;
+  margin: 1.4rem 0;
+  font-size: 0.95rem;
+}
+.callout.key { background: var(--c-primary-soft); }
+.callout.tip { background: var(--c-ok-soft); }
+.callout.warn { background: var(--c-bad-soft); }
+.callout-title { font-weight: 700; display: block; margin-bottom: 0.35rem; }
+
+figure {
+  background: var(--c-card);
+  border: 1px solid var(--c-line);
+  border-radius: var(--c-radius);
+  padding: 1.2rem 1.2rem 0.9rem;
+  margin: 1.6rem 0;
+}
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { color: var(--c-muted); font-size: 0.86rem; margin-top: 0.7rem; }
+svg text { font-family: inherit; fill: var(--c-text); }
+.svg-box-strong { fill: var(--c-primary-soft); stroke: var(--c-primary); stroke-width: 1.5; }
+.svg-box-alt { fill: var(--c-warn-soft); stroke: var(--c-warn); stroke-width: 1.5; }
+.svg-box-muted { fill: var(--c-code-bg); stroke: var(--c-line); stroke-width: 1.3; }
+.svg-line { stroke: var(--c-muted); stroke-width: 1.4; fill: none; }
+.svg-arrow { fill: var(--c-muted); }
+.svg-title { font-size: 12.5px; font-weight: 700; fill: var(--c-ink); }
+.svg-text { font-size: 11.5px; }
+.svg-small { font-size: 10.5px; fill: var(--c-muted); }
+
+table { border-collapse: collapse; width: 100%; margin: 1.4rem 0; font-size: 0.93rem; }
+th, td { text-align: left; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--c-line); }
+thead th { background: var(--c-code-bg); border-bottom: 2px solid var(--c-line); color: var(--c-ink); font-weight: 700; }
+caption { caption-side: top; text-align: left; color: var(--c-muted); font-size: 0.86rem; padding-bottom: 0.4rem; }
+
+details.recall, details.checkpoint {
+  border: 2.5px solid var(--h-ink);
+  border-radius: var(--h-wobble-sm);
+  box-shadow: var(--h-shadow-sm);
+  background: var(--c-card);
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0;
+}
+details.checkpoint { background: color-mix(in srgb, var(--c-ok-soft) 45%, var(--c-card)); }
+details.recall > summary, details.checkpoint > summary { cursor: pointer; font-weight: 600; color: var(--c-ink); list-style: none; }
+details.recall > summary::-webkit-details-marker, details.checkpoint > summary::-webkit-details-marker { display: none; }
+details.recall > summary::before { content: "▸ "; color: var(--c-primary); }
+details.checkpoint > summary::before { content: "▸ "; color: var(--c-ok); }
+details.recall[open] > summary::before, details.checkpoint[open] > summary::before { content: "▾ "; }
+details.recall .answer, details.checkpoint .answer {
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed var(--c-line);
+  font-size: 0.95rem;
+}
+
+.c-more { margin: 2rem 0 1.4rem; }
+.c-more h3 { margin: 0 0 0.8rem; }
+.c-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.c-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  background: var(--c-card);
+  color: var(--c-ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+.c-chip:hover { border-color: var(--c-primary); color: var(--c-primary); background: var(--c-primary-soft); }
+.c-chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c-primary); }
+.lesson-foot { margin-top: 1.8rem; font-size: 0.82rem; color: var(--c-muted); }
+
+@media (max-width: 720px) {
+  .c-card { padding: 1.4rem 1.2rem; }
+  .c-hero-text h1 { font-size: 1.8rem; }
+  .c-tile { width: 88px; height: 88px; font-size: 1.9rem; }
+  .toc ol { columns: 1; }
+  .topbar-pos { display: none; }
+}
+@media print {
+  body { font-size: 11pt; background: #fff !important; }
+  #doodles, .topbar { display: none !important; }
+  .page { padding: 0; max-width: none; }
+  figure, table, .callout, details.recall, details.checkpoint { break-inside: avoid; }
+}
+</style>
+</head>
+<body data-palette="ocean" data-font="sans">
+<svg id="doodles" data-bg="servers" aria-hidden="true"></svg>
+
+<div class="topbar">
+  <a class="topbar-brand" href="#">工程速查卡</a>
+  <nav class="topbar-links">
+    <span class="topbar-pos">HTTP 缓存 · RFC 9111</span>
+    <a href="#sec-1">判定链路</a>
+    <a href="#sec-2">核心响应头</a>
+    <a href="#sec-3">上线配置模板</a>
+    <a href="#sec-4">高频误区</a>
+  </nav>
+</div>
+
+<div class="page">
+
+<header class="c-hero">
+  <div class="c-tile">缓存</div>
+  <div class="c-hero-text">
+    <h1>HTTP 缓存机制一页速查</h1>
+    <div class="c-belong">风格验证 <a class="c-track-chip" href="../resources/preview.html">MyStyle · ocean-tech 单页自包含模式</a></div>
+    <div class="c-stats">
+      <span>依据 RFC 9111</span>
+      <span>强缓存 + 协商缓存</span>
+      <span>约 8 分钟速读</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<nav class="toc" data-toc data-toc-title="本页目录" data-toc-scope=".c-card > h2"></nav>
+
+<article class="c-card">
+  <h2 id="sec-1">1. 浏览器拿到请求后，先查什么再问谁</h2>
+  <p class="c-lead">HTTP 缓存把一次资源请求分成两道闸门：第一道看本地副本还“新鲜”吗（<strong>强缓存</strong>，零网络往返）；过期了再走第二道，带凭证问源站内容变了没（<strong>协商缓存</strong>，没变就返回 <code>304</code> 省流量）。</p>
+
+  <div class="callout key">
+    <span class="callout-title">如果只记三句话</span>
+    <ol>
+      <li><strong>强缓存看保质期：</strong><code>Cache-Control: max-age=...</code> 未过期时，浏览器直接读本地，根本不发请求。</li>
+      <li><strong>协商缓存看指纹：</strong>过期后带上 <code>If-None-Match</code>（对应 <code>ETag</code>）问服务器，未变更返回 <code>304 Not Modified</code>。</li>
+      <li><strong>最常见误解：</strong><code>no-cache</code> 不是“不缓存”，而是“每次使用前必须先向源站核验”；真正禁止落盘的是 <code>no-store</code>。</li>
+    </ol>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 680 185" role="img" aria-label="HTTP 缓存判定链路：浏览器先检查强缓存是否新鲜，过期后再带 ETag 发起协商校验，未变更返回 304，已变更返回 200">
+      <defs>
+        <marker id="arr-http" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="svg-arrow"/>
+        </marker>
+      </defs>
+      <rect class="svg-box-muted" x="20" y="56" width="120" height="62" rx="8"/>
+      <text class="svg-title" x="80" y="83" text-anchor="middle">发起请求</text>
+      <text class="svg-small" x="80" y="103" text-anchor="middle">查本地缓存</text>
+
+      <line class="svg-line" x1="140" y1="87" x2="184" y2="87" marker-end="url(#arr-http)"/>
+
+      <rect class="svg-box-strong" x="190" y="48" width="146" height="78" rx="8"/>
+      <text class="svg-title" x="263" y="75" text-anchor="middle">1. 强缓存是否新鲜</text>
+      <text class="svg-small" x="263" y="96" text-anchor="middle">max-age / Expires</text>
+      <text class="svg-small" x="263" y="114" text-anchor="middle">未过期 → 200 (cache)</text>
+
+      <line class="svg-line" x1="336" y1="87" x2="386" y2="87" marker-end="url(#arr-http)"/>
+      <text class="svg-small" x="361" y="78" text-anchor="middle">已过期</text>
+
+      <rect class="svg-box-alt" x="392" y="48" width="136" height="78" rx="8"/>
+      <text class="svg-title" x="460" y="75" text-anchor="middle">2. 协商校验</text>
+      <text class="svg-small" x="460" y="96" text-anchor="middle">If-None-Match</text>
+      <text class="svg-small" x="460" y="114" text-anchor="middle">If-Modified-Since</text>
+
+      <line class="svg-line" x1="528" y1="70" x2="564" y2="50" marker-end="url(#arr-http)"/>
+      <line class="svg-line" x1="528" y1="104" x2="564" y2="124" marker-end="url(#arr-http)"/>
+
+      <rect class="svg-box-strong" x="570" y="24" width="94" height="48" rx="7"/>
+      <text class="svg-title" x="617" y="46" text-anchor="middle">304</text>
+      <text class="svg-small" x="617" y="63" text-anchor="middle">复用本地正文</text>
+
+      <rect class="svg-box-muted" x="570" y="102" width="94" height="48" rx="7"/>
+      <text class="svg-title" x="617" y="124" text-anchor="middle">200</text>
+      <text class="svg-small" x="617" y="141" text-anchor="middle">返回最新正文</text>
+    </svg>
+    <figcaption>图 1：先本地判新鲜、再远程核指纹的两级缓存链路。</figcaption>
+  </figure>
+
+  <h2 id="sec-2">2. 核心响应头速查表</h2>
+  <table>
+    <caption>表 1：日常工程最常用的 6 个缓存指令与字段</caption>
+    <thead><tr><th>字段 / 指令</th><th>所属阶段</th><th>作用与优先级要点</th></tr></thead>
+    <tbody>
+      <tr><td><code>Cache-Control: max-age=N</code></td><td>强缓存</td><td>相对秒数保质期，优先级高于旧版 <code>Expires</code>，不受客户端本地时钟偏差影响。</td></tr>
+      <tr><td><code>Cache-Control: immutable</code></td><td>强缓存</td><td>告诉浏览器在保质期内即使按刷新也无需重新校验，专配带内容哈希的静态文件。</td></tr>
+      <tr><td><code>Cache-Control: no-cache</code></td><td>协商缓存</td><td>允许存本地，但每次使用前必须发条件请求向源站确认未变。</td></tr>
+      <tr><td><code>Cache-Control: no-store</code></td><td>禁缓存</td><td>禁止浏览器与中间代理保存任何副本，用于敏感支付、个人隐私接口。</td></tr>
+      <tr><td><code>ETag</code> / <code>If-None-Match</code></td><td>协商缓存</td><td>内容指纹校验，精度高于秒级时间戳，RFC 推荐优先使用。</td></tr>
+      <tr><td><code>Last-Modified</code> / <code>If-Modified-Since</code></td><td>协商缓存</td><td>精确到秒的修改时间；1 秒内多次改动或文件重生成未改内容时容易误判。</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="sec-3">3. 现代前端最稳的黄金配置模板</h2>
+  <p>线上最省心的策略不是“全站设同一个 <code>max-age</code>”，而是把<strong>入口 HTML</strong> 与<strong>带内容哈希的静态资源</strong>拆开配置：</p>
+  <ol class="c-steps">
+    <li><strong>入口 HTML（如 <code>index.html</code>）：</strong>不带哈希，文件名不变，要求每次先校验最新版本。</li>
+    <li><strong>带内容哈希的 JS / CSS / 图片（如 <code>app.8f3a1c.js</code>）：</strong>内容一变文件名就变，放心给 1 年强缓存。</li>
+  </ol>
+
+  <pre><code><span class="kw"># 1. 入口 HTML：存本地但每次核验</span>
+Cache-Control: <span class="hl">no-cache</span>
+ETag: <span class="hl">"v2026-12-05-a9c1"</span>
+
+<span class="kw"># 2. 带内容哈希的构建产物：1 年强缓存 + 刷新免校验</span>
+Cache-Control: <span class="hl">public, max-age=31536000, immutable</span></code></pre>
+
+  <div class="callout tip">
+    <span class="callout-title">CDN 共享缓存别忘了 s-maxage</span>
+    如果前面挂了 CDN，可用 <code>Cache-Control: public, max-age=60, s-maxage=3600</code> 让浏览器缓存 1 分钟、CDN 边缘节点缓存 1 小时，发版时主动刷新 CDN 即可兼顾新鲜度与回源压力。
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-title">隐私接口务必加 private 或 no-store</span>
+    带用户 Cookie / Token 的个性化响应若误配 <code>public</code>，可能被共享代理或 CDN 缓存并误发给其他用户。
+  </div>
+
+  <h2 id="sec-4">4. 高频误区快答</h2>
+  <details class="recall">
+    <summary>为什么设置了 Cache-Control: no-cache，抓包还是看到 304？</summary>
+    <div class="answer">这正是 no-cache 的本意：它允许浏览器保留缓存副本，只是每次复用前必须发一次条件请求核对 ETag；源站确认未变就回 304，省去重复下载正文。</div>
+  </details>
+  <details class="checkpoint">
+    <summary>为什么带哈希的 JS 文件直接配 max-age=31536000 不会导致发版后用户看到旧代码？</summary>
+    <div class="answer">因为用户首先请求的是 index.html（配置为 no-cache）。发版后新 HTML 引用的是新文件名 app.newHash.js，浏览器会把它当成全新 URL 拉取，旧哈希文件自然被淘汰。</div>
+  </details>
+</article>
+
+<section class="c-more">
+  <h3>一手参考资料</h3>
+  <div class="c-chips">
+    <a class="c-chip" href="https://httpwg.org/specs/rfc9111.html"><span class="dot"></span>RFC 9111 · HTTP Caching 正式规范</a>
+    <a class="c-chip" href="https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Caching"><span class="dot"></span>MDN · HTTP 缓存指南</a>
+  </div>
+</section>
+
+<footer class="lesson-foot">
+  单文件自包含测试页 · 由 MyStyle（ocean-tech 预设）生成 · 脱网双击即可阅读与打印
+</footer>
+
+</main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  /* 精简内联：servers 留白背景 */
+  var svg = document.getElementById("doodles");
+  if (svg) {
+    var W = 1280, H = 800, BAND = 200;
+    var cs = window.getComputedStyle(document.body);
+    var ink = (cs.getPropertyValue("--c-bg-stroke") || "").trim() || "#b1c2d1";
+    var fill = (cs.getPropertyValue("--c-bg-fill") || "").trim() || "#e7eff6";
+    var s = 11;
+    function rand() { s = (s * 16807) % 2147483647; return s / 2147483647; }
+    var g = "";
+    for (var i = 0; i < 20; i++) {
+      var left = i % 2 === 0;
+      var x = left ? 18 + rand() * (BAND - 36) : W - BAND + 18 + rand() * (BAND - 36);
+      var y = 18 + rand() * (H - 36);
+      var sc = 0.75 + rand() * 0.45;
+      g += '<g transform="translate(' + x.toFixed(1) + "," + y.toFixed(1) + ") scale(" + sc.toFixed(2) + ')" fill="none" stroke="' + ink + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="-17" y="-10" width="34" height="20" rx="3"/><path d="M-11 -4 h13 M-11 3 h13"/>' +
+        '<circle cx="10" cy="-4" r="1.7" fill="' + ink + '"/><circle cx="10" cy="3" r="1.7" fill="' + fill + '"/></g>';
+      if (rand() < 0.45) {
+        g += '<g transform="translate(' + x.toFixed(1) + "," + (y + 24 * sc).toFixed(1) + ") scale(" + sc.toFixed(2) + ')" fill="none" stroke="' + ink + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' +
+          '<rect x="-17" y="-10" width="34" height="20" rx="3"/><path d="M-11 -4 h13 M-11 3 h13"/>' +
+          '<circle cx="10" cy="-4" r="1.7" fill="' + fill + '"/><circle cx="10" cy="3" r="1.7" fill="' + ink + '"/></g>';
+      }
+    }
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+    svg.innerHTML = g;
+  }
+
+  /* 精简内联：自动目录 toc */
+  var nav = document.querySelector("[data-toc]");
+  if (nav) {
+    var heads = document.querySelectorAll(nav.getAttribute("data-toc-scope") || "main h2");
+    var ol = document.createElement("ol");
+    Array.prototype.forEach.call(heads, function (h, idx) {
+      if (!h.id) h.id = "sec-" + (idx + 1);
+      var li = document.createElement("li");
+      var a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.textContent = (h.textContent || "").trim();
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    var title = document.createElement("h2");
+    title.textContent = nav.getAttribute("data-toc-title") || "本页目录";
+    nav.appendChild(title);
+    nav.appendChild(ol);
+  }
+})();
+</script>
+</body>
+</html>

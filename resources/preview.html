@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyStyle · 风格交互预览与调音台</title>
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="concept.css">
+<link rel="stylesheet" href="handdrawn.css">
+<style>
+  /* 仅用于本预览页的调音台面板 */
+  .studio {
+    background: var(--c-card);
+    border: 2.5px solid var(--h-ink);
+    border-radius: var(--h-wobble);
+    box-shadow: var(--h-shadow);
+    padding: 1.15rem 1.35rem;
+    margin: 1.4rem 0 2rem;
+  }
+  .studio-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+  }
+  .studio-title {
+    font-family: var(--c-font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--c-ink);
+    margin: 0;
+  }
+  .studio-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.55rem;
+    margin: 0.55rem 0;
+  }
+  .studio-label {
+    width: 5.4rem;
+    flex: 0 0 auto;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--c-muted);
+  }
+  .studio-btn {
+    font: inherit;
+    font-size: 0.84rem;
+    padding: 0.28rem 0.78rem;
+    background: var(--c-card);
+    color: var(--c-ink);
+    cursor: pointer;
+    border: 2px solid var(--h-ink);
+    border-radius: var(--h-wobble-sm);
+    box-shadow: 2px 2px 0 var(--c-shadow-ink);
+    transition: transform 0.06s, box-shadow 0.06s;
+  }
+  .studio-btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--c-shadow-ink); }
+  .studio-btn.is-on { background: var(--c-primary); color: #fff; }
+  .studio-checks { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; font-size: 0.86rem; color: var(--c-text); }
+  .studio-checks label { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+  .studio-out {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px dashed var(--c-line);
+  }
+  .studio-cmd {
+    flex: 1 1 20rem;
+    font-family: "Cascadia Mono", Consolas, monospace;
+    font-size: 0.82rem;
+    background: var(--c-code-bg);
+    color: var(--c-ink);
+    padding: 0.42rem 0.7rem;
+    border-radius: 7px;
+    border: 1px solid var(--c-line);
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .swatch {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 0.35rem;
+    vertical-align: -1px;
+    border: 1px solid rgba(0,0,0,0.2);
+  }
+  @media print { .studio { display: none !important; } }
+</style>
+</head>
+<body data-palette="indigo" data-font="kaiti">
+<svg id="doodles" data-bg="paperboat" aria-hidden="true"></svg>
+
+<div class="topbar">
+  <a class="topbar-brand" href="#">MyStyle 风格预览</a>
+  <nav class="topbar-links">
+    <span class="topbar-pos">参照第 06 课 · 手绘贴纸概念页</span>
+    <a href="#sec-overview">核心元件</a>
+    <a href="#sec-demo">交互推演</a>
+    <a href="#sec-quiz">自测样例</a>
+  </nav>
+</div>
+
+<nav class="c-band" id="blk-band" aria-label="面包屑">
+  <div class="c-crumbs">
+    <a href="#">工作区</a>
+    <span class="sep">/</span>
+    <a href="#">MyStyle Skill</a>
+    <span class="sep">/</span>
+    <span class="here">风格交互预览</span>
+  </div>
+</nav>
+
+<div class="page">
+
+<section class="studio" aria-label="风格调音台">
+  <div class="studio-head">
+    <p class="studio-title">MyStyle 风格调音台（实时预览）</p>
+    <span style="font-size:0.84rem;color:var(--c-muted);">手绘贴纸层常驻 · 实时测试 4 维调节</span>
+  </div>
+
+  <div class="studio-row">
+    <span class="studio-label">快捷预设</span>
+    <button type="button" class="studio-btn is-on" data-preset="classic">classic · 经典第 6 课</button>
+    <button type="button" class="studio-btn" data-preset="forest-note">forest-note · 暖纸墨绿</button>
+    <button type="button" class="studio-btn" data-preset="terracotta-guide">terracotta-guide · 陶土暖橙</button>
+    <button type="button" class="studio-btn" data-preset="ocean-tech">ocean-tech · 深海青蓝</button>
+  </div>
+
+  <div class="studio-row">
+    <span class="studio-label">配色方案</span>
+    <button type="button" class="studio-btn is-on" data-palette-btn="indigo"><i class="swatch" style="background:#5b3df5"></i>indigo 靛蓝</button>
+    <button type="button" class="studio-btn" data-palette-btn="forest"><i class="swatch" style="background:#1f6f4a"></i>forest 墨绿</button>
+    <button type="button" class="studio-btn" data-palette-btn="terracotta"><i class="swatch" style="background:#c2512d"></i>terracotta 陶土</button>
+    <button type="button" class="studio-btn" data-palette-btn="ocean"><i class="swatch" style="background:#1b5e8a"></i>ocean 深海</button>
+  </div>
+
+  <div class="studio-row">
+    <span class="studio-label">字体气质</span>
+    <button type="button" class="studio-btn is-on" data-font-btn="kaiti">kaiti · 楷体标题 + 无衬线正文</button>
+    <button type="button" class="studio-btn" data-font-btn="sans">sans · 现代无衬线</button>
+    <button type="button" class="studio-btn" data-font-btn="serif">serif · 书卷衬线</button>
+  </div>
+
+  <div class="studio-row">
+    <span class="studio-label">留白背景</span>
+    <button type="button" class="studio-btn is-on" data-bg-btn="paperboat">paperboat 纸船</button>
+    <button type="button" class="studio-btn" data-bg-btn="servers">servers 机架</button>
+    <button type="button" class="studio-btn" data-bg-btn="logcells">logcells 日志格</button>
+    <button type="button" class="studio-btn" data-bg-btn="bubbles">bubbles 气泡</button>
+    <button type="button" class="studio-btn" data-bg-btn="characters">characters 小人</button>
+    <button type="button" class="studio-btn" data-bg-btn="none">none 纯白留白</button>
+  </div>
+
+  <div class="studio-row">
+    <span class="studio-label">区块开关</span>
+    <div class="studio-checks">
+      <label><input type="checkbox" data-toggle="band" checked> 面包屑带</label>
+      <label><input type="checkbox" data-toggle="tile" checked> 概念磁贴</label>
+      <label><input type="checkbox" data-toggle="toc" checked> 自动目录</label>
+      <label><input type="checkbox" data-toggle="demo" checked> 交互推演</label>
+      <label><input type="checkbox" data-toggle="quiz" checked> 自测模块</label>
+      <label><input type="checkbox" data-toggle="unlock" checked> 进度条</label>
+    </div>
+  </div>
+
+  <div class="studio-out">
+    <div class="studio-cmd" id="studio-cmd"></div>
+    <button type="button" class="studio-btn is-on" id="studio-copy">复制风格指令</button>
+  </div>
+</section>
+
+<header class="c-hero">
+  <div class="c-tile" id="blk-tile">风格</div>
+  <div class="c-hero-text">
+    <h1>概念页骨架 + 手绘贴纸质感</h1>
+    <div class="c-belong">属于 <a class="c-track-chip" href="#">MyStyle · 通用 HTML 视觉体系</a></div>
+    <div class="c-stats">
+      <span>4 套浅色纸面色板</span>
+      <span>3 种字体气质</span>
+      <span>6 种留白背景</span>
+      <span>支持多页共享与单页内联</span>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<nav class="toc" id="blk-toc" data-toc data-toc-title="本页目录" data-toc-scope=".c-card > h2"></nav>
+
+<article class="c-card">
+  <h2 id="sec-overview">1. 核心版式与卡片元件</h2>
+  <p class="c-lead">所有正文落在柔和浅底上的白卡片里，搭配手绘粗墨线、不规则贴纸圆角与色板联动的波浪下划线。既适合系统化课程，也适合技术笔记、架构方案与速查卡。</p>
+
+  <div class="callout key">
+    <span class="callout-title">如果只记三句话</span>
+    <ol>
+      <li>始终保持<strong>浅色纸面 + 手绘贴纸层</strong>的识别度，阅读轻松且打印友好。</li>
+      <li>色板、字体、留白背景都通过 <code>data-*</code> 属性驱动，一键切换零返工。</li>
+      <li>多页项目复用 <code>./assets/</code>，单页分享则自动打包为单个自包含 HTML。</li>
+    </ol>
+  </div>
+
+  <ol class="c-steps">
+    <li><strong>圆标步骤条</strong>：适合拆解流程、操作步骤或推导链条，编号圆点自动跟随主色。</li>
+    <li><strong>行内代码胶囊与代码块</strong>：如 <code>data-palette="forest"</code> 与下方代码区块。</li>
+  </ol>
+
+  <pre><code>&lt;body <span class="kw">data-palette</span>=<span class="hl">"indigo"</span> <span class="kw">data-font</span>=<span class="hl">"kaiti"</span>&gt;
+  &lt;svg id="doodles" <span class="kw">data-bg</span>=<span class="hl">"paperboat"</span> aria-hidden="true"&gt;&lt;/svg&gt;
+&lt;/body&gt;</code></pre>
+
+  <div class="callout tip">
+    <span class="callout-title">提示卡（.callout.tip）</span>
+    适合放经验技巧、设计取舍或延伸解释，与 <code>.callout.warn</code> 形成柔和的语义区分。
+  </div>
+
+  <div class="callout warn">
+    <span class="callout-title">警示卡（.callout.warn）</span>
+    适合标出常见误解、类比边界或线上避坑要点。
+  </div>
+
+  <h2>2. 画框 SVG、表格与折叠卡</h2>
+  <figure>
+    <svg viewBox="0 0 680 150" role="img" aria-label="MyStyle 三层样式叠加示意：base.css、concept.css、handdrawn.css">
+      <defs>
+        <marker id="arrow-ms" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" class="svg-arrow"/>
+        </marker>
+      </defs>
+      <rect class="svg-box-muted" x="28" y="34" width="176" height="78" rx="8"/>
+      <text class="svg-title" x="116" y="64" text-anchor="middle">base.css</text>
+      <text class="svg-small" x="116" y="88" text-anchor="middle">基础排版 · 表格 · 打印</text>
+
+      <line class="svg-line" x1="204" y1="73" x2="246" y2="73" marker-end="url(#arrow-ms)"/>
+
+      <rect class="svg-box-strong" x="252" y="34" width="176" height="78" rx="8"/>
+      <text class="svg-title" x="340" y="64" text-anchor="middle">concept.css</text>
+      <text class="svg-small" x="340" y="88" text-anchor="middle">卡片骨架 · 色板 · 字体</text>
+
+      <line class="svg-line" x1="428" y1="73" x2="470" y2="73" marker-end="url(#arrow-ms)"/>
+
+      <rect class="svg-box-alt" x="476" y="34" width="176" height="78" rx="8"/>
+      <text class="svg-title" x="564" y="64" text-anchor="middle">handdrawn.css</text>
+      <text class="svg-small" x="564" y="88" text-anchor="middle">贴纸描边 · 波浪线 · 留白</text>
+    </svg>
+    <figcaption>图 1：画框中的 SVG 使用语义色类，切换上方任意色板时方框描边与填充会自动联动。</figcaption>
+  </figure>
+
+  <table>
+    <caption>表 1：预设套餐与默认参数对照</caption>
+    <thead><tr><th>预设</th><th>主色板</th><th>字体气质</th><th>留白背景</th></tr></thead>
+    <tbody>
+      <tr><td><code>classic</code></td><td><code>indigo</code></td><td><code>kaiti</code></td><td><code>paperboat</code></td></tr>
+      <tr><td><code>forest-note</code></td><td><code>forest</code></td><td><code>serif</code></td><td><code>none</code></td></tr>
+      <tr><td><code>terracotta-guide</code></td><td><code>terracotta</code></td><td><code>kaiti</code></td><td><code>bubbles</code></td></tr>
+      <tr><td><code>ocean-tech</code></td><td><code>ocean</code></td><td><code>sans</code></td><td><code>servers</code></td></tr>
+    </tbody>
+  </table>
+
+  <details class="recall">
+    <summary>折叠回忆 / FAQ 卡（details.recall）：点击展开看效果</summary>
+    <div class="answer">左侧使用主色强调条，适合放前置回忆、常见问题或需要读者先思考一秒再核对的答案。</div>
+  </details>
+  <details class="checkpoint">
+    <summary>检查点卡（details.checkpoint）：点击展开看效果</summary>
+    <div class="answer">左侧使用温和绿条，适合放在小节末尾帮读者做一次快速收口。</div>
+  </details>
+
+  <div id="blk-demo">
+    <h2 id="sec-demo">3. 分步交互推演器样例</h2>
+    <div class="rc" id="mini-sim"></div>
+  </div>
+</article>
+
+<section class="c-card" id="blk-quiz">
+  <h2 id="sec-quiz">4. 可选自测样例（quiz.js）</h2>
+  <div class="quiz">
+    <script type="application/json">
+{
+  "title": "样式验收小测（2 题）",
+  "questions": [
+    {
+      "q": "MyStyle 在不同预设之间切换配色时，哪项视觉气质会始终保留？",
+      "options": [
+        "深黑夜间高对比霓虹视觉主题",
+        "浅色纸面概念卡与手绘贴纸层",
+        "全屏幻灯片翻页与动画过渡层",
+        "纯黑底绿字复古终端命令行风"
+      ],
+      "answer": 1,
+      "why": "浅色纸面阅读感与手绘贴纸层（粗墨线、不规则圆角、偏移阴影、波浪下划线）是 MyStyle 的固定灵魂。"
+    },
+    {
+      "q": "在单页分享场景下，MyStyle 推荐怎样组织 CSS 与 JS 资源？",
+      "options": [
+        "把所需样式脚本内联成单个 HTML",
+        "强制拆成十个文件并挂远程 CDN",
+        "删掉全部样式只输出纯文本文件",
+        "要求接收方先安装本地构建工具"
+      ],
+      "answer": 0,
+      "why": "智能双模式下，多页项目共享 assets/，单页交付则打包成自包含 HTML，发给别人双击即可离线阅读。"
+    }
+  ]
+}
+    </script>
+  </div>
+</section>
+
+<section class="c-more">
+  <h3>参考与关联入口（.c-more）</h3>
+  <div class="c-chips">
+    <a class="c-chip" href="../SKILL.md"><span class="dot"></span>SKILL.md 主说明</a>
+    <a class="c-chip" href="../references/presets-and-tokens.md"><span class="dot"></span>预设与色板规范</a>
+    <a class="c-chip" href="../references/blocks.md"><span class="dot"></span>区块开关与骨架</a>
+    <a class="c-chip" href="../references/backgrounds.md"><span class="dot"></span>留白背景规范</a>
+  </div>
+</section>
+
+<section class="c-unlock" id="blk-unlock">
+  <h3>可选进度条（.c-unlock）</h3>
+  <div class="c-progress"><i style="width: 72%"></i></div>
+  <p>适合系列课程或分阶段学习文档；纯技术文章或单页速查卡可在区块开关中关闭。</p>
+</section>
+
+<div class="ask">
+  <p><strong>预览验收提示：</strong>试试把上方调音台的预设、色板、字体、留白背景挨个点一遍，看看哪套色板饱和度、字体大小或贴纸阴影还想微调，直接告诉我一起改！</p>
+</div>
+
+<footer class="lesson-foot">
+  MyStyle · 交互预览页 · 位于 MyStyle/resources/preview.html
+</footer>
+
+</main>
+</div>
+
+<script src="backgrounds.js"></script>
+<script src="toc.js"></script>
+<script src="quiz.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var PRESETS = {
+    "classic": { palette: "indigo", font: "kaiti", bg: "paperboat", blocks: { band: true, tile: true, toc: false, demo: true, quiz: true, unlock: true } },
+    "forest-note": { palette: "forest", font: "serif", bg: "none", blocks: { band: false, tile: true, toc: true, demo: false, quiz: false, unlock: false } },
+    "terracotta-guide": { palette: "terracotta", font: "kaiti", bg: "bubbles", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } },
+    "ocean-tech": { palette: "ocean", font: "sans", bg: "servers", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } }
+  };
+
+  var state = {
+    preset: "classic",
+    palette: "indigo",
+    font: "kaiti",
+    bg: "paperboat",
+    blocks: { band: true, tile: true, toc: true, demo: true, quiz: true, unlock: true }
+  };
+
+  function setOn(selector, attr, val) {
+    Array.prototype.forEach.call(document.querySelectorAll(selector), function (btn) {
+      btn.classList.toggle("is-on", btn.getAttribute(attr) === val);
+    });
+  }
+
+  function apply() {
+    document.body.setAttribute("data-palette", state.palette);
+    document.body.setAttribute("data-font", state.font);
+    document.body.classList.toggle("no-band", !state.blocks.band);
+
+    var svg = document.getElementById("doodles");
+    if (window.PageBackgrounds) window.PageBackgrounds.render(svg, state.bg);
+
+    Object.keys(state.blocks).forEach(function (k) {
+      var el = document.getElementById("blk-" + k);
+      if (el) el.hidden = !state.blocks[k];
+      var cb = document.querySelector('[data-toggle="' + k + '"]');
+      if (cb) cb.checked = state.blocks[k];
+    });
+
+    setOn("[data-preset]", "data-preset", state.preset || "");
+    setOn("[data-palette-btn]", "data-palette-btn", state.palette);
+    setOn("[data-font-btn]", "data-font-btn", state.font);
+    setOn("[data-bg-btn]", "data-bg-btn", state.bg);
+
+    var onBlocks = Object.keys(state.blocks).filter(function (k) { return state.blocks[k]; }).join("+");
+    var cmd = "按 MyStyle 生成 HTML：palette=" + state.palette + ", font=" + state.font + ", bg=" + state.bg + ", blocks=" + (onBlocks || "card-only");
+    document.getElementById("studio-cmd").textContent = cmd;
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-preset]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-preset");
+      var p = PRESETS[key];
+      state.preset = key;
+      state.palette = p.palette;
+      state.font = p.font;
+      state.bg = p.bg;
+      Object.keys(p.blocks).forEach(function (k) { state.blocks[k] = p.blocks[k]; });
+      apply();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-palette-btn]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.preset = "";
+      state.palette = btn.getAttribute("data-palette-btn");
+      apply();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-font-btn]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.preset = "";
+      state.font = btn.getAttribute("data-font-btn");
+      apply();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-bg-btn]"), function (btn) {
+    btn.addEventListener("click", function () {
+      state.preset = "";
+      state.bg = btn.getAttribute("data-bg-btn");
+      apply();
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-toggle]"), function (cb) {
+    cb.addEventListener("change", function () {
+      state.preset = "";
+      state.blocks[cb.getAttribute("data-toggle")] = cb.checked;
+      apply();
+    });
+  });
+
+  document.getElementById("studio-copy").addEventListener("click", function () {
+    var btn = this;
+    var text = document.getElementById("studio-cmd").textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = "已复制！";
+        setTimeout(function () { btn.textContent = "复制风格指令"; }, 1400);
+      });
+    }
+  });
+
+  /* 迷你推演器样例 */
+  var simSteps = [
+    {
+      title: "步骤 1：确定页面类型与风格",
+      quorum: "判断是多页工作区（共享 assets/）还是单页分享（单文件内联 HTML）。",
+      nodes: [
+        { title: "色板", tag: "4 套浅色", tagKind: "joint", state: "leader", lines: ["indigo / forest", "terracotta / ocean"] },
+        { title: "字体", tag: "3 种气质", tagKind: "old", lines: ["kaiti 手写标题", "sans / serif 可选"] },
+        { title: "留白背景", tag: "6 种内置", tagKind: "new", lines: ["paperboat 等 5 款", "或 none / 按题现画"] }
+      ],
+      note: "点击“下一步”查看手绘贴纸卡片与状态色（leader / ok / bad）在不同色板下的对比效果。",
+      key: "所有状态底色均由 CSS 变量控制，换色板时整体视觉保持协调。"
+    },
+    {
+      title: "步骤 2：生成、校验并预览",
+      quorum: "自动校验本地链接、自测 JSON 与 JS 语法，确保离线双击即可正常打开。",
+      nodes: [
+        { title: "链接校验", tag: "通过", tagKind: "new", state: "ok", lines: ["CSS / JS 路径有效", "站内锚点完整"] },
+        { title: "打印检查", tag: "干净纸面", tagKind: "joint", lines: ["隐藏顶栏与涂鸦", "卡片不跨页截断"] },
+        { title: "异常提示", tag: "醒目边界", tagKind: "out", state: "bad", lines: ["反例/错误态清晰", "高对比易辨认"] }
+      ],
+      note: "这就是通用的 .rc / .sim-* 推演器样式：无论是算法推演、架构对比还是流程拆解都能直接复用。",
+      key: "确认满意后，把 MyStyle 文件夹放到 .agents/skills/ 即可全局启用。"
+    }
+  ];
+  var simIdx = 0;
+  function renderSim() {
+    var root = document.getElementById("mini-sim");
+    var s = simSteps[simIdx];
+    var cards = s.nodes.map(function (n) {
+      return '<section class="sim-node ' + (n.state ? "is-" + n.state : "") + '">' +
+        "<h4>" + n.title + "</h4>" +
+        '<span class="sim-tag is-' + n.tagKind + '">' + n.tag + "</span>" +
+        "<ul>" + n.lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></section>";
+    }).join("");
+    root.innerHTML =
+      '<div class="sim-head"><span class="sim-title">分步交互推演器预览</span><span class="sim-step">步骤 ' + (simIdx + 1) + " / " + simSteps.length + " · " + s.title + "</span></div>" +
+      '<div class="sim-quorum">' + s.quorum + "</div>" +
+      '<div class="sim-nodes">' + cards + "</div>" +
+      '<p class="sim-note">' + s.note + "</p>" +
+      '<p class="sim-key">' + s.key + "</p>" +
+      '<div class="sim-btns">' +
+      '<button type="button" class="sim-btn" data-s="prev"' + (simIdx === 0 ? " disabled" : "") + ">← 上一步</button>" +
+      '<button type="button" class="sim-btn is-primary" data-s="next"' + (simIdx === simSteps.length - 1 ? " disabled" : "") + ">下一步 →</button>" +
+      "</div>";
+    root.querySelector('[data-s="prev"]').addEventListener("click", function () { if (simIdx > 0) { simIdx -= 1; renderSim(); } });
+    root.querySelector('[data-s="next"]').addEventListener("click", function () { if (simIdx < simSteps.length - 1) { simIdx += 1; renderSim(); } });
+  }
+
+  renderSim();
+  apply();
+})();
+</script>
+</body>
+</html>
