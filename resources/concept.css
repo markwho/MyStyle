@@ -5,8 +5,16 @@
 
    支持在 <body> 上通过属性一键切换风格：
    - data-palette="indigo"（默认）| "forest" | "terracotta" | "ocean"
-   - data-font="kaiti"（默认）| "sans" | "serif"
+   - data-font="xingkai"（默认：马善政行楷标题 + MiSans 正文 + 霞鹜文楷英文引用）
+     | "kaiti" | "sans" | "serif"
    ========================================================== */
+
+/* 英文引用专用：通过 unicode-range 仅命中拉丁字符与标点，中文自动回落到马善政行楷 */
+@font-face {
+  font-family: "QuoteLatinWenKai";
+  src: local("LXGW WenKai Screen"), local("LXGW WenKai Screen Regular"), local("LXGWWenKaiScreen"), local("霞鹜文楷 屏幕阅读版"), local("LXGW WenKai");
+  unicode-range: U+0000-024F, U+1E00-1EFF, U+2000-206F, U+20A0-20CF, U+2100-214F;
+}
 
 /* ---------- 1. 默认色板：indigo（经典第 6 课靛蓝） ---------- */
 :root,
@@ -40,8 +48,10 @@ body[data-palette="indigo"] {
   --c-bg-stroke-soft: #d3d6e2;
   --c-bg-fill: #eceef5;
 
-  --c-font-body: "Poppins", "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-  --c-font-display: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "Yuanti SC", "Microsoft YaHei", sans-serif;
+  --c-font-body: "MiSans", "MiSans Normal", "Segoe UI Variable Text", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --c-font-display: "Ma Shan Zheng", "KaiTi", "STKaiti", "楷体", serif;
+  --c-font-display-weight: 400;
+  --c-font-quote: "QuoteLatinWenKai", "Ma Shan Zheng", "KaiTi", "STKaiti", "楷体", serif;
 
   /* 同步给 base.css */
   --paper: var(--c-bg);
@@ -146,17 +156,29 @@ body[data-palette="ocean"] {
 }
 
 /* ---------- 字体气质切换 ---------- */
+body[data-font="xingkai"] {
+  --c-font-body: "MiSans", "MiSans Normal", "Segoe UI Variable Text", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --c-font-display: "Ma Shan Zheng", "KaiTi", "STKaiti", "楷体", serif;
+  --c-font-display-weight: 400;
+  --c-font-quote: "QuoteLatinWenKai", "Ma Shan Zheng", "KaiTi", "STKaiti", "楷体", serif;
+}
 body[data-font="kaiti"] {
-  --c-font-body: "Poppins", "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  --c-font-body: "MiSans", "MiSans Normal", "Segoe UI Variable Text", "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
   --c-font-display: "KaiTi", "STKaiti", "Kaiti SC", "楷体", "Yuanti SC", "Microsoft YaHei", sans-serif;
+  --c-font-display-weight: 700;
+  --c-font-quote: "QuoteLatinWenKai", "KaiTi", "STKaiti", "楷体", serif;
 }
 body[data-font="sans"] {
-  --c-font-body: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --c-font-display: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --c-font-body: "MiSans", "MiSans Normal", "Inter", "Segoe UI Variable Text", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --c-font-display: "MiSans", "MiSans Semibold", "Inter", "Segoe UI Variable Display", "Noto Sans SC", system-ui, sans-serif;
+  --c-font-display-weight: 700;
+  --c-font-quote: "QuoteLatinWenKai", "MiSans", "Noto Sans SC", sans-serif;
 }
 body[data-font="serif"] {
-  --c-font-body: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --c-font-display: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", "STSong", Georgia, serif;
+  --c-font-body: "Georgia", "Sitka Text", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --c-font-display: "Georgia", "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+  --c-font-display-weight: 700;
+  --c-font-quote: "QuoteLatinWenKai", "Noto Serif SC", "Source Han Serif SC", serif;
 }
 
 /* ---------- 全局主体 ---------- */
@@ -364,7 +386,17 @@ blockquote {
   padding-left: 1rem;
   font-size: 0.95rem;
 }
-blockquote cite { color: var(--c-muted); opacity: 0.85; }
+blockquote p {
+  font-family: var(--c-font-quote);
+  font-size: 1.06rem;
+  line-height: 1.8;
+  color: var(--c-ink);
+}
+blockquote cite {
+  font-family: var(--c-font-body);
+  color: var(--c-muted);
+  opacity: 0.85;
+}
 
 /* 表格 */
 table { font-size: 0.93rem; margin: 1.4rem 0; }

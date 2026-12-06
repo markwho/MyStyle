@@ -95,7 +95,7 @@
   @media print { .studio { display: none !important; } }
 </style>
 </head>
-<body data-palette="indigo" data-font="kaiti">
+<body data-palette="indigo" data-font="xingkai">
 <svg id="doodles" data-bg="paperboat" aria-hidden="true"></svg>
 
 <div class="topbar">
@@ -144,9 +144,10 @@
 
   <div class="studio-row">
     <span class="studio-label">字体气质</span>
-    <button type="button" class="studio-btn is-on" data-font-btn="kaiti">kaiti · 楷体标题 + 无衬线正文</button>
-    <button type="button" class="studio-btn" data-font-btn="sans">sans · 现代无衬线</button>
-    <button type="button" class="studio-btn" data-font-btn="serif">serif · 书卷衬线</button>
+    <button type="button" class="studio-btn is-on" data-font-btn="xingkai">xingkai · 马善政行楷 + MiSans（默认）</button>
+    <button type="button" class="studio-btn" data-font-btn="kaiti">kaiti · 系统楷体 + MiSans</button>
+    <button type="button" class="studio-btn" data-font-btn="sans">sans · MiSans 现代无衬线</button>
+    <button type="button" class="studio-btn" data-font-btn="serif">serif · 思源宋体书卷风</button>
   </div>
 
   <div class="studio-row">
@@ -184,7 +185,7 @@
     <div class="c-belong">属于 <a class="c-track-chip" href="#">MyStyle · 通用 HTML 视觉体系</a></div>
     <div class="c-stats">
       <span>4 套浅色纸面色板</span>
-      <span>3 种字体气质</span>
+      <span>4 种字体气质（默认行楷+MiSans）</span>
       <span>6 种留白背景</span>
       <span>支持多页共享与单页内联</span>
     </div>
@@ -221,6 +222,11 @@
     <span class="callout-title">提示卡（.callout.tip）</span>
     适合放经验技巧、设计取舍或延伸解释，与 <code>.callout.warn</code> 形成柔和的语义区分。
   </div>
+
+  <blockquote>
+    <p>大道至简：中文引用使用马善政行楷；English quotations automatically render in LXGW WenKai Screen via CSS unicode-range.</p>
+    <cite>—— 双语引用字体自动分流测试（中文行楷 + 英文霞鹜文楷）</cite>
+  </blockquote>
 
   <div class="callout warn">
     <span class="callout-title">警示卡（.callout.warn）</span>
@@ -350,16 +356,16 @@
   "use strict";
 
   var PRESETS = {
-    "classic": { palette: "indigo", font: "kaiti", bg: "paperboat", blocks: { band: true, tile: true, toc: false, demo: true, quiz: true, unlock: true } },
+    "classic": { palette: "indigo", font: "xingkai", bg: "paperboat", blocks: { band: true, tile: true, toc: false, demo: true, quiz: true, unlock: true } },
     "forest-note": { palette: "forest", font: "serif", bg: "none", blocks: { band: false, tile: true, toc: true, demo: false, quiz: false, unlock: false } },
-    "terracotta-guide": { palette: "terracotta", font: "kaiti", bg: "bubbles", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } },
+    "terracotta-guide": { palette: "terracotta", font: "xingkai", bg: "bubbles", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } },
     "ocean-tech": { palette: "ocean", font: "sans", bg: "servers", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } }
   };
 
   var state = {
     preset: "classic",
     palette: "indigo",
-    font: "kaiti",
+    font: "xingkai",
     bg: "paperboat",
     blocks: { band: true, tile: true, toc: true, demo: true, quiz: true, unlock: true }
   };

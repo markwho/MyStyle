@@ -33,10 +33,10 @@ description: >-
 
 | 预设名 | 适用场景 | `data-palette` | `data-font` | `data-bg` | 默认推荐区块 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`classic`（默认）** | 课程页、概念精讲 | `indigo`（靛蓝） | `kaiti`（楷体标题） | `paperboat` | 顶栏 + 面包屑 + 概念磁贴 + 正文卡 + 折叠/自测/进度条 |
-| **`forest-note`** | 读书笔记、长文随笔 | `forest`（暖纸墨绿） | `serif`（书卷衬线） | `none` | 顶栏 + 自动目录 + 磁贴标题 + 正文卡 + 折叠思考 |
-| **`terracotta-guide`** | 实战指南、分享稿 | `terracotta`（陶土暖橙） | `kaiti`（楷体标题） | `bubbles` | 顶栏 + 磁贴标题 + 圆标步骤 + 对比/警示卡 + 行动清单 |
-| **`ocean-tech`** | 工程文档、速查卡 | `ocean`（深海青蓝） | `sans`（现代无衬线） | `servers` | 顶栏 + 自动目录 + 紧凑表格/代码块/画框 SVG + 了解更多 |
+| **`classic`（默认）** | 课程页、概念精讲 | `indigo`（靛蓝） | `xingkai`（马善政行楷+MiSans） | `paperboat` | 顶栏 + 面包屑 + 概念磁贴 + 正文卡 + 折叠/自测/进度条 |
+| **`forest-note`** | 读书笔记、长文随笔 | `forest`（暖纸墨绿） | `serif`（思源宋体） | `none` | 顶栏 + 自动目录 + 磁贴标题 + 正文卡 + 折叠思考 |
+| **`terracotta-guide`** | 实战指南、分享稿 | `terracotta`（陶土暖橙） | `xingkai`（马善政行楷+MiSans） | `bubbles` | 顶栏 + 磁贴标题 + 圆标步骤 + 对比/警示卡 + 行动清单 |
+| **`ocean-tech`** | 工程文档、速查卡 | `ocean`（深海青蓝） | `sans`（MiSans 无衬线） | `servers` | 顶栏 + 自动目录 + 紧凑表格/代码块/画框 SVG + 了解更多 |
 
 > 完整色板变量与字体细节见 [presets-and-tokens.md](./references/presets-and-tokens.md)；区块开关与 HTML 骨架见 [blocks.md](./references/blocks.md)；留白背景与按主题手绘自定义 SVG 规则见 [backgrounds.md](./references/backgrounds.md)。
 

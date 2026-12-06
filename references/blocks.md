@@ -37,7 +37,7 @@
 <link rel="stylesheet" href="assets/concept.css">
 <link rel="stylesheet" href="assets/handdrawn.css">
 </head>
-<body data-palette="indigo" data-font="kaiti" class="no-band">
+<body data-palette="indigo" data-font="xingkai" class="no-band">
 <svg id="doodles" data-bg="paperboat" aria-hidden="true"></svg>
 
 <div class="topbar">

@@ -32,7 +32,12 @@ body {
 /* ---------- 标题字体与色板联动波浪下划线 ---------- */
 h1, h2, h3, h4, .c-tile, .quiz-title, .callout-title, .sim-title {
   font-family: var(--c-font-display);
-  letter-spacing: 0.02em;
+  font-weight: var(--c-font-display-weight, 400);
+  letter-spacing: 0.025em;
+}
+body[data-font="xingkai"] .c-tile,
+body:not([data-font]) .c-tile {
+  font-size: 2.75rem;
 }
 
 h2 { position: relative; padding-bottom: 0.55rem; }

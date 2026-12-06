@@ -8,9 +8,9 @@
 
 | 预设 | `<body>` 属性 | 背景 `data-bg` | 气质与典型用途 |
 | :--- | :--- | :--- | :--- |
-| **`classic`**（默认） | `data-palette="indigo" data-font="kaiti"` | `paperboat` | 经典第 06 课风：明快专注、带学习感；适合教程、概念精讲、课程页 |
+| **`classic`**（默认） | `data-palette="indigo" data-font="xingkai"` | `paperboat` | 经典第 06 课升级版：马善政行楷标题/磁贴/中文引用 + MiSans 正文 + 霞鹜文楷英文引用；适合教程、概念精讲、课程页 |
 | **`forest-note`** | `data-palette="forest" data-font="serif"` | `none` | 暖纸墨绿书卷风：温和耐读；适合读书笔记、论文拆解、深度随笔 |
-| **`terracotta-guide`** | `data-palette="terracotta" data-font="kaiti"` | `bubbles` | 陶土暖橙手账风：活泼有亲和力；适合团队分享、方法论、操作指南 |
+| **`terracotta-guide`** | `data-palette="terracotta" data-font="xingkai"` | `bubbles` | 陶土暖橙手账风：活泼有亲和力；适合团队分享、方法论、操作指南 |
 | **`ocean-tech`** | `data-palette="ocean" data-font="sans"` | `servers` | 深海青蓝清爽工程风：结构利落；适合技术方案、架构说明、速查卡 |
 
 > 预设只是快捷起点。用户可自由混搭，例如：`data-palette="forest" data-font="kaiti" data-bg="paperboat"`。
@@ -38,8 +38,11 @@
 
 ## 3. 字体气质（`data-font`）
 
-| 属性值 | 标题 / 磁贴 / 贴纸标题字体 | 正文字体 | 适用感官 |
-| :--- | :--- | :--- | :--- |
-| `kaiti`（默认） | 楷体手写栈（`KaiTi / STKaiti / 楷体`） | 现代无衬线（`Poppins / Segoe UI / Microsoft YaHei / PingFang SC`） | 第 06 课原味：活泼手绘标题 + 利落易扫读正文 |
-| `sans` | 现代无衬线（`Inter / Segoe UI / PingFang SC / Microsoft YaHei`） | 现代无衬线 | 工程感强、紧凑干练，适合架构文档与速查表 |
-| `serif` | 书卷衬线（`Source Han Serif SC / Noto Serif CJK SC / Songti SC`） | 书卷衬线 | 沉静纸书感，适合长文笔记与深度思考 |
+| 属性值 | 标题 / 磁贴 / 贴纸标题 | 正文字体 | 引用块（`blockquote p`） | 适用感官 |
+| :--- | :--- | :--- | :--- | :--- |
+| `xingkai`（默认） | 马善政毛笔行楷（`Ma Shan Zheng`，`font-weight: 400` 防假粗体） | `MiSans` → `Noto Sans SC` | 中文 `Ma Shan Zheng`，英文通过 `unicode-range` 自动用 `LXGW WenKai Screen`（霞鹜文楷） | 书法气韵 + 现代屏显清晰度 + 英文引用温润自然 |
+| `kaiti` | 系统楷体（`KaiTi / STKaiti`） | `MiSans` → `Noto Sans SC` | 中文楷体，英文霞鹜文楷 | 传统第 06 课清秀手写风 |
+| `sans` | `MiSans` 现代无衬线 | `MiSans` → `Noto Sans SC` | 英文霞鹜文楷，中文 `MiSans` | 工程感强、紧凑干练，适合架构文档与速查表 |
+| `serif` | `Georgia` + 思源宋体（`Noto Serif SC`） | `Georgia` + 思源宋体 | 英文霞鹜文楷，中文思源宋体 | 沉静纸书感，适合长文笔记与深度思考 |
+
+> 本地免联网加速：推荐将 `Ma Shan Zheng`、`MiSans`、`LXGW WenKai Screen` 安装到操作系统字体库，页面即可零延迟离线渲染；未安装的机器会自动平滑回退到 `KaiTi` / `Noto Sans SC` / `Microsoft YaHei`。

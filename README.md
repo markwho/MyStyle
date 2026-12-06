@@ -6,10 +6,10 @@
 
 - **固定视觉灵魂**：浅色纸面阅读气质 + 居中白卡片 + `2.5px` 粗墨描边、不规则圆角、偏移实心阴影与色板联动的波浪下划线。
 - **4 套快捷预设**（支持单点自由混搭）：
-  - `classic`（默认）：靛蓝 `indigo` + 楷体标题 `kaiti` + 纸船水纹 `paperboat`
-  - `forest-note`：暖纸墨绿 `forest` + 书卷衬线 `serif` + 纯白留白 `none`
-  - `terracotta-guide`：陶土暖橙 `terracotta` + 楷体标题 `kaiti` + 气泡 `bubbles`
-  - `ocean-tech`：深海青蓝 `ocean` + 现代无衬线 `sans` + 机架 `servers`
+  - `classic`（默认）：靛蓝 `indigo` + 马善政行楷标题 / MiSans 正文 / 霞鹜文楷英文引用 `xingkai` + 纸船水纹 `paperboat`
+  - `forest-note`：暖纸墨绿 `forest` + 思源宋体 `serif` + 纯白留白 `none`
+  - `terracotta-guide`：陶土暖橙 `terracotta` + 马善政行楷 / MiSans `xingkai` + 气泡 `bubbles`
+  - `ocean-tech`：深海青蓝 `ocean` + MiSans 无衬线 `sans` + 机架 `servers`
 - **4 个可调维度**：配色方案（`data-palette`）、字体气质（`data-font`）、两侧留白背景（`data-bg`，含 6 种内置图案及按主题手绘规范）、页面区块开关。
 - **智能双模式资源**：多页项目复用/初始化共享 `./assets/`，单页交付则内联打包为单个可离线双击阅读与打印的 HTML。
 
