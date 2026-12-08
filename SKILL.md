@@ -23,7 +23,7 @@ description: >-
 
 - **浅色纸面阅读气质**：默认浅底 + 居中白卡片（`.c-card`，最大宽 `1080px`），不启用暗黑模式，保证长文舒适与打印友好。
 - **手绘贴纸视觉层**：`2.5px` 粗墨描边 + 不规则圆角（`--h-wobble`）+ 偏移实心阴影的贴纸质感卡片/按钮，以及 `h2` 底部自动跟随主色板变色的波浪下划线。
-- **信息层次克制**：先总览再展开，善用圆标步骤（`.c-steps`）、行内代码胶囊、提示卡（`.callout`）、折叠卡（`details.recall` / `details.checkpoint`）与浅底画框 SVG 图示。
+- **纯视觉组件化**：提供圆标步骤（`.c-steps`）、行内代码胶囊、提示卡（`.callout`）、折叠卡（`details.recall` / `details.checkpoint`）与浅底画框 SVG 图示等统一风格的样式组件，仅负责视觉呈现，不干预页面内容的写作结构。
 
 ---
 
@@ -31,14 +31,14 @@ description: >-
 
 除默认直接套用 **`classic`（经典第 6 课）** 外，支持用户任选预设或单独微调 **4 个维度**：**配色方案**、**两侧留白背景**、**字体气质**、**页面区块**。
 
-| 预设名 | 适用场景 | `data-palette` | `data-font` | `data-bg` | 默认推荐区块 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **`classic`（默认）** | 课程页、概念精讲 | `indigo`（靛蓝） | `xingkai`（马善政行楷+MiSans） | `paperboat` | 顶栏 + 面包屑 + 概念磁贴 + 正文卡 + 折叠/自测/进度条 |
-| **`forest-note`** | 读书笔记、长文随笔 | `forest`（暖纸墨绿） | `serif`（思源宋体） | `none` | 顶栏 + 自动目录 + 磁贴标题 + 正文卡 + 折叠思考 |
-| **`terracotta-guide`** | 实战指南、分享稿 | `terracotta`（陶土暖橙） | `xingkai`（马善政行楷+MiSans） | `bubbles` | 顶栏 + 磁贴标题 + 圆标步骤 + 对比/警示卡 + 行动清单 |
-| **`ocean-tech`** | 工程文档、速查卡 | `ocean`（深海青蓝） | `sans`（MiSans 无衬线） | `servers` | 顶栏 + 自动目录 + 紧凑表格/代码块/画框 SVG + 了解更多 |
+| 预设名 | 适用场景 | `data-palette` | `data-font` | `data-bg` |
+| :--- | :--- | :--- | :--- | :--- |
+| **`classic`（默认）** | 课程页、概念精讲 | `indigo`（靛蓝） | `xingkai`（马善政行楷+MiSans） | `paperboat` |
+| **`forest-note`** | 读书笔记、长文随笔 | `forest`（暖纸墨绿） | `serif`（思源宋体） | `none` |
+| **`terracotta-guide`** | 实战指南、分享稿 | `terracotta`（陶土暖橙） | `xingkai`（马善政行楷+MiSans） | `bubbles` |
+| **`ocean-tech`** | 工程文档、速查卡 | `ocean`（深海青蓝） | `sans`（MiSans 无衬线） | `servers` |
 
-> 完整色板变量与字体细节见 [presets-and-tokens.md](./references/presets-and-tokens.md)；区块开关与 HTML 骨架见 [blocks.md](./references/blocks.md)；留白背景与按主题手绘自定义 SVG 规则见 [backgrounds.md](./references/backgrounds.md)。
+> 页面默认开启顶部粘性导航（`.topbar`）、概念磁贴 Hero（`.c-hero` + `.c-tile`）、正文白卡片（`article.c-card`）与页脚元信息（`footer.lesson-foot`）；其余区块（自动目录、参考芯片、面包屑及各类教学区块等）均按页面实际内容或上游指令按需启用。完整色板变量与字体细节见 [presets-and-tokens.md](./references/presets-and-tokens.md)；区块开关与 HTML 骨架见 [blocks.md](./references/blocks.md)；留白背景与按主题手绘自定义 SVG 规则见 [backgrounds.md](./references/backgrounds.md)。
 
 ### 交互调参策略（不啰嗦、可随时微调）
 
@@ -70,10 +70,9 @@ description: >-
 1. **确定风格配置**：确定 `data-palette`、`data-font`、`data-bg` 与需要开启的区块（参见 [blocks.md](./references/blocks.md)）。
 2. **准备资源**：按第 3 节决定走多页外链（`./assets/`）还是单文件内联。
 3. **编写页面骨架**：
-   - 在 `<body>` 上标明 `data-palette="..."` 与 `data-font="..."`；若关闭面包屑带 `.c-band`，在 `<body>` 加上 `class="no-band"`。
+   - 在 `<body>` 上标明 `data-palette="..."` 与 `data-font="..."`；若未启用面包屑带 `.c-band`，在 `<body>` 加上 `class="no-band"`。
    - 若开启留白背景，在 `<body>` 顶部放置 `<svg id="doodles" data-bg="..." aria-hidden="true"></svg>`。
-   - 保持语言清晰、短句分段；每张内联 SVG 图都放在 `<figure>` 中并使用 `.svg-box-strong` / `.svg-box-alt` / `.svg-box-muted` 等语义类，确保颜色自动适配当前色板。
-   - 若启用 `quiz.js`，确保每题选项字数尽量等长，正确答案位置在各题间均匀轮换。
+   - 若页面包含内联 SVG 图，将其放在 `<figure>` 中并使用 `.svg-box-strong` / `.svg-box-alt` / `.svg-box-muted` 等语义类，确保颜色自动适配当前色板。
 4. **交付前自检**：
    - 检查 HTML 中引用的本地 CSS/JS 与站内链接均存在；
    - 若包含自测 JSON 或自定义 JS 脚本，校验 JSON 可解析、JS 无语法错误；

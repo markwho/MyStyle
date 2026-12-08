@@ -25,7 +25,7 @@ MyStyle/
 ├── resources/
 │   ├── base.css                   # 基础排版与打印样式
 │   ├── concept.css                # 概念页骨架（支持 data-palette / data-font）
-│   ├── handdrawn.css              # 手绘贴纸视觉层与通用分步推演器样式
+│   ├── handdrawn.css              # 手绘贴纸视觉层（描边、圆角、波浪下划线与留白画布）
 │   ├── backgrounds.js             # 两侧留白 SVG 涂鸦背景组件
 │   ├── toc.js                     # 可选自动目录组件
 │   ├── quiz.js                    # 可选即时反馈选择题组件

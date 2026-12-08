@@ -103,7 +103,6 @@
   <nav class="topbar-links">
     <span class="topbar-pos">参照第 06 课 · 手绘贴纸概念页</span>
     <a href="#sec-overview">核心元件</a>
-    <a href="#sec-demo">交互推演</a>
     <a href="#sec-quiz">自测样例</a>
   </nav>
 </div>
@@ -166,7 +165,6 @@
       <label><input type="checkbox" data-toggle="band" checked> 面包屑带</label>
       <label><input type="checkbox" data-toggle="tile" checked> 概念磁贴</label>
       <label><input type="checkbox" data-toggle="toc" checked> 自动目录</label>
-      <label><input type="checkbox" data-toggle="demo" checked> 交互推演</label>
       <label><input type="checkbox" data-toggle="quiz" checked> 自测模块</label>
       <label><input type="checkbox" data-toggle="unlock" checked> 进度条</label>
     </div>
@@ -279,15 +277,10 @@
     <summary>检查点卡（details.checkpoint）：点击展开看效果</summary>
     <div class="answer">左侧使用温和绿条，适合放在小节末尾帮读者做一次快速收口。</div>
   </details>
-
-  <div id="blk-demo">
-    <h2 id="sec-demo">3. 分步交互推演器样例</h2>
-    <div class="rc" id="mini-sim"></div>
-  </div>
 </article>
 
 <section class="c-card" id="blk-quiz">
-  <h2 id="sec-quiz">4. 可选自测样例（quiz.js）</h2>
+  <h2 id="sec-quiz">3. 可选自测样例（quiz.js）</h2>
   <div class="quiz">
     <script type="application/json">
 {
@@ -356,10 +349,10 @@
   "use strict";
 
   var PRESETS = {
-    "classic": { palette: "indigo", font: "xingkai", bg: "paperboat", blocks: { band: true, tile: true, toc: false, demo: true, quiz: true, unlock: true } },
-    "forest-note": { palette: "forest", font: "serif", bg: "none", blocks: { band: false, tile: true, toc: true, demo: false, quiz: false, unlock: false } },
-    "terracotta-guide": { palette: "terracotta", font: "xingkai", bg: "bubbles", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } },
-    "ocean-tech": { palette: "ocean", font: "sans", bg: "servers", blocks: { band: false, tile: true, toc: true, demo: true, quiz: false, unlock: false } }
+    "classic": { palette: "indigo", font: "xingkai", bg: "paperboat", blocks: { band: true, tile: true, toc: false, quiz: true, unlock: true } },
+    "forest-note": { palette: "forest", font: "serif", bg: "none", blocks: { band: false, tile: true, toc: true, quiz: false, unlock: false } },
+    "terracotta-guide": { palette: "terracotta", font: "xingkai", bg: "bubbles", blocks: { band: false, tile: true, toc: true, quiz: false, unlock: false } },
+    "ocean-tech": { palette: "ocean", font: "sans", bg: "servers", blocks: { band: false, tile: true, toc: true, quiz: false, unlock: false } }
   };
 
   var state = {
@@ -367,7 +360,7 @@
     palette: "indigo",
     font: "xingkai",
     bg: "paperboat",
-    blocks: { band: true, tile: true, toc: true, demo: true, quiz: true, unlock: true }
+    blocks: { band: true, tile: true, toc: true, quiz: true, unlock: true }
   };
 
   function setOn(selector, attr, val) {
@@ -457,56 +450,6 @@
     }
   });
 
-  /* 迷你推演器样例 */
-  var simSteps = [
-    {
-      title: "步骤 1：确定页面类型与风格",
-      quorum: "判断是多页工作区（共享 assets/）还是单页分享（单文件内联 HTML）。",
-      nodes: [
-        { title: "色板", tag: "4 套浅色", tagKind: "joint", state: "leader", lines: ["indigo / forest", "terracotta / ocean"] },
-        { title: "字体", tag: "3 种气质", tagKind: "old", lines: ["kaiti 手写标题", "sans / serif 可选"] },
-        { title: "留白背景", tag: "6 种内置", tagKind: "new", lines: ["paperboat 等 5 款", "或 none / 按题现画"] }
-      ],
-      note: "点击“下一步”查看手绘贴纸卡片与状态色（leader / ok / bad）在不同色板下的对比效果。",
-      key: "所有状态底色均由 CSS 变量控制，换色板时整体视觉保持协调。"
-    },
-    {
-      title: "步骤 2：生成、校验并预览",
-      quorum: "自动校验本地链接、自测 JSON 与 JS 语法，确保离线双击即可正常打开。",
-      nodes: [
-        { title: "链接校验", tag: "通过", tagKind: "new", state: "ok", lines: ["CSS / JS 路径有效", "站内锚点完整"] },
-        { title: "打印检查", tag: "干净纸面", tagKind: "joint", lines: ["隐藏顶栏与涂鸦", "卡片不跨页截断"] },
-        { title: "异常提示", tag: "醒目边界", tagKind: "out", state: "bad", lines: ["反例/错误态清晰", "高对比易辨认"] }
-      ],
-      note: "这就是通用的 .rc / .sim-* 推演器样式：无论是算法推演、架构对比还是流程拆解都能直接复用。",
-      key: "确认满意后，把 MyStyle 文件夹放到 .agents/skills/ 即可全局启用。"
-    }
-  ];
-  var simIdx = 0;
-  function renderSim() {
-    var root = document.getElementById("mini-sim");
-    var s = simSteps[simIdx];
-    var cards = s.nodes.map(function (n) {
-      return '<section class="sim-node ' + (n.state ? "is-" + n.state : "") + '">' +
-        "<h4>" + n.title + "</h4>" +
-        '<span class="sim-tag is-' + n.tagKind + '">' + n.tag + "</span>" +
-        "<ul>" + n.lines.map(function (l) { return "<li>" + l + "</li>"; }).join("") + "</ul></section>";
-    }).join("");
-    root.innerHTML =
-      '<div class="sim-head"><span class="sim-title">分步交互推演器预览</span><span class="sim-step">步骤 ' + (simIdx + 1) + " / " + simSteps.length + " · " + s.title + "</span></div>" +
-      '<div class="sim-quorum">' + s.quorum + "</div>" +
-      '<div class="sim-nodes">' + cards + "</div>" +
-      '<p class="sim-note">' + s.note + "</p>" +
-      '<p class="sim-key">' + s.key + "</p>" +
-      '<div class="sim-btns">' +
-      '<button type="button" class="sim-btn" data-s="prev"' + (simIdx === 0 ? " disabled" : "") + ">← 上一步</button>" +
-      '<button type="button" class="sim-btn is-primary" data-s="next"' + (simIdx === simSteps.length - 1 ? " disabled" : "") + ">下一步 →</button>" +
-      "</div>";
-    root.querySelector('[data-s="prev"]').addEventListener("click", function () { if (simIdx > 0) { simIdx -= 1; renderSim(); } });
-    root.querySelector('[data-s="next"]').addEventListener("click", function () { if (simIdx < simSteps.length - 1) { simIdx += 1; renderSim(); } });
-  }
-
-  renderSim();
   apply();
 })();
 </script>
